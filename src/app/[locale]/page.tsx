@@ -70,7 +70,17 @@ export default async function HomePage({ params }: { params: { locale: string } 
   const neighbourhoods = homepageNeighbourhoodSlugs
     .map(slug => allNeighbourhoods.find(n => n.slug === slug))
     .filter(Boolean) as typeof allNeighbourhoods;
-  const news = getNews(locale).slice(0, 3);
+  // In the Media: the three articles shown on the homepage, in this order.
+  // The news page keeps its own order (the order of news.json).
+  const homepageNewsSlugs = [
+    'imran-sheikh-spears-500-property-index-2026',
+    'advancing-institutional-grade-real-estate-investment',
+    'real-estate-legends',
+  ];
+  const allNews = getNews(locale);
+  const news = homepageNewsSlugs
+    .map(slug => allNews.find(n => n.slug === slug))
+    .filter(Boolean) as typeof allNews;
   const internationalCountries = getInternationalCountries(locale);
   // Countries with a live listing lead (Maldives, then Morocco); everything else follows the data order.
   // Hidden from the homepage stack (still available on /international-properties).
