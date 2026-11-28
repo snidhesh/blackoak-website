@@ -544,7 +544,38 @@
       },
       "amenities": {
         "label": "Équipements",
-        "heading": "Là où chaque désir est anticipé"
+        "heading": "Là où chaque désir est anticipé",
+        "items": {
+          "coveredParking": "Parking couvert",
+          "balcony": "Balcon",
+          "centralAc": "Climatisation centrale",
+          "childrensPlayArea": "Aire de jeux pour enfants",
+          "builtInWardrobes": "Placards intégrés",
+          "childrensPool": "Piscine pour enfants",
+          "lobbyInBuilding": "Hall d'entrée",
+          "sharedPool": "Piscine commune",
+          "security": "Sécurité",
+          "sharedGym": "Salle de sport commune",
+          "maidsRoom": "Chambre de service",
+          "concierge": "Conciergerie",
+          "sharedSpa": "Spa commun",
+          "petsAllowed": "Animaux acceptés",
+          "walkInCloset": "Dressing",
+          "viewOfWater": "Vue sur l'eau",
+          "barbecueArea": "Espace barbecue",
+          "privateGarden": "Jardin privé",
+          "viewOfLandmark": "Vue sur un monument",
+          "privatePool": "Piscine privée",
+          "privateGym": "Salle de sport privée",
+          "kitchenAppliances": "Cuisine équipée",
+          "study": "Bureau",
+          "networked": "Câblage réseau",
+          "conferenceRoom": "Salle de conférence",
+          "privateJacuzzi": "Jacuzzi privé",
+          "sharedJacuzzi": "Jacuzzi commun",
+          "diningInBuilding": "Restaurant dans l'immeuble",
+          "vastuCompliant": "Conforme au Vastu"
+        }
       },
       "location": {
         "label": "Emplacement",
@@ -578,9 +609,32 @@
         "description": "Le BlackOak Prime Capital Index, les taux, les loyers et l’activité des promoteurs dans une édition hebdomadaire. Gratuit pour les abonnés de l’Intelligence Hub.",
         "button": "S’abonner dans l’Intelligence Hub"
       },
+      "topBar": {
+        "back": "Retour aux biens",
+        "breadcrumb": "Fil d'Ariane",
+        "share": "Partager",
+        "linkCopied": "Lien copié"
+      },
+      "photos": {
+        "showAll": "Voir toutes les photos",
+        "open": "Ouvrir la photo {index} sur {total}",
+        "counter": "{index} / {total}",
+        "previous": "Photo précédente",
+        "next": "Photo suivante",
+        "close": "Fermer les photos",
+        "dialogTitle": "Photos de {name}"
+      },
+      "summary": {
+        "beds": "{count, plural, one {{n} chambre} other {{n} chambres}}",
+        "baths": "{count, plural, one {{n} salle de bain} other {{n} salles de bain}}",
+        "developer": "Promoteur"
+      },
+      "about": {
+        "heading": "À propos du bien"
+      },
       "breadcrumbs": {
         "home": "Accueil",
-        "projects": "Projets"
+        "projects": "Propriétés"
       }
     },
     "internationalProperties": {

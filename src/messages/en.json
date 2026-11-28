@@ -544,7 +544,38 @@
       },
       "amenities": {
         "label": "Amenities",
-        "heading": "Where Every Desire is Anticipated"
+        "heading": "Where Every Desire is Anticipated",
+        "items": {
+          "coveredParking": "Covered parking",
+          "balcony": "Balcony",
+          "centralAc": "Central air conditioning",
+          "childrensPlayArea": "Children's play area",
+          "builtInWardrobes": "Built-in wardrobes",
+          "childrensPool": "Children's pool",
+          "lobbyInBuilding": "Building lobby",
+          "sharedPool": "Shared pool",
+          "security": "Security",
+          "sharedGym": "Shared gym",
+          "maidsRoom": "Maid's room",
+          "concierge": "Concierge",
+          "sharedSpa": "Shared spa",
+          "petsAllowed": "Pets allowed",
+          "walkInCloset": "Walk-in closet",
+          "viewOfWater": "Water view",
+          "barbecueArea": "Barbecue area",
+          "privateGarden": "Private garden",
+          "viewOfLandmark": "Landmark view",
+          "privatePool": "Private pool",
+          "privateGym": "Private gym",
+          "kitchenAppliances": "Kitchen appliances",
+          "study": "Study",
+          "networked": "Network cabling",
+          "conferenceRoom": "Conference room",
+          "privateJacuzzi": "Private jacuzzi",
+          "sharedJacuzzi": "Shared jacuzzi",
+          "diningInBuilding": "Dining in the building",
+          "vastuCompliant": "Vastu compliant"
+        }
       },
       "location": {
         "label": "Location",
@@ -578,9 +609,32 @@
         "description": "The BlackOak Prime Capital Index, rates, rentals and developer activity in one weekly edition. Free to subscribers of the Intelligence Hub.",
         "button": "Subscribe in the Intelligence Hub"
       },
+      "topBar": {
+        "back": "Back to properties",
+        "breadcrumb": "Breadcrumb",
+        "share": "Share",
+        "linkCopied": "Link copied"
+      },
+      "photos": {
+        "showAll": "Show all photos",
+        "open": "Open photo {index} of {total}",
+        "counter": "{index} / {total}",
+        "previous": "Previous photo",
+        "next": "Next photo",
+        "close": "Close photos",
+        "dialogTitle": "Photos of {name}"
+      },
+      "summary": {
+        "beds": "{count, plural, one {{n} Bed} other {{n} Beds}}",
+        "baths": "{count, plural, one {{n} Bath} other {{n} Baths}}",
+        "developer": "Developer"
+      },
+      "about": {
+        "heading": "About the property"
+      },
       "breadcrumbs": {
         "home": "Home",
-        "projects": "Projects"
+        "projects": "Properties"
       }
     },
     "internationalProperties": {

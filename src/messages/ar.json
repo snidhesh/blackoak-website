@@ -544,7 +544,38 @@
       },
       "amenities": {
         "label": "المرافق",
-        "heading": "حيث يُستبَق كل ما تشتهيه"
+        "heading": "حيث يُستبَق كل ما تشتهيه",
+        "items": {
+          "coveredParking": "موقف سيارات مغطى",
+          "balcony": "شرفة",
+          "centralAc": "تكييف مركزي",
+          "childrensPlayArea": "منطقة ألعاب للأطفال",
+          "builtInWardrobes": "خزائن مدمجة",
+          "childrensPool": "مسبح للأطفال",
+          "lobbyInBuilding": "ردهة المبنى",
+          "sharedPool": "مسبح مشترك",
+          "security": "أمن",
+          "sharedGym": "صالة رياضية مشتركة",
+          "maidsRoom": "غرفة خادمة",
+          "concierge": "خدمة الكونسيرج",
+          "sharedSpa": "سبا مشترك",
+          "petsAllowed": "يُسمح بالحيوانات الأليفة",
+          "walkInCloset": "غرفة ملابس",
+          "viewOfWater": "إطلالة مائية",
+          "barbecueArea": "منطقة شواء",
+          "privateGarden": "حديقة خاصة",
+          "viewOfLandmark": "إطلالة على معلم بارز",
+          "privatePool": "مسبح خاص",
+          "privateGym": "صالة رياضية خاصة",
+          "kitchenAppliances": "أجهزة مطبخ",
+          "study": "غرفة مكتب",
+          "networked": "تمديدات شبكة",
+          "conferenceRoom": "قاعة اجتماعات",
+          "privateJacuzzi": "جاكوزي خاص",
+          "sharedJacuzzi": "جاكوزي مشترك",
+          "diningInBuilding": "مطاعم في المبنى",
+          "vastuCompliant": "متوافق مع الفاستو"
+        }
       },
       "location": {
         "label": "الموقع",
@@ -578,9 +609,32 @@
         "description": "مؤشر BlackOak Prime Capital Index وأسعار الفائدة والإيجارات ونشاط المطوّرين في إصدار أسبوعي واحد. مجاناً لمشتركي مركز الذكاء.",
         "button": "اشترك عبر مركز الذكاء"
       },
+      "topBar": {
+        "back": "العودة إلى العقارات",
+        "breadcrumb": "مسار التنقل",
+        "share": "مشاركة",
+        "linkCopied": "تم نسخ الرابط"
+      },
+      "photos": {
+        "showAll": "عرض جميع الصور",
+        "open": "فتح الصورة {index} من {total}",
+        "counter": "{index} / {total}",
+        "previous": "الصورة السابقة",
+        "next": "الصورة التالية",
+        "close": "إغلاق الصور",
+        "dialogTitle": "صور {name}"
+      },
+      "summary": {
+        "beds": "{count, plural, one {غرفة نوم واحدة} two {غرفتا نوم} few {{n} غرف نوم} other {{n} غرفة نوم}}",
+        "baths": "{count, plural, one {حمّام واحد} two {حمّامان} few {{n} حمّامات} other {{n} حمّاماً}}",
+        "developer": "المطوّر"
+      },
+      "about": {
+        "heading": "عن العقار"
+      },
       "breadcrumbs": {
         "home": "الرئيسية",
-        "projects": "المشاريع"
+        "projects": "العقارات"
       }
     },
     "internationalProperties": {
