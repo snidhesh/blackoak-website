@@ -2,7 +2,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MapPin, Bed, Maximize, Check, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowLeft, ArrowRight } from 'lucide-react';
 import { resolveProjectSlug, getSimilarProjects, toProjectListItem } from '@/lib/content';
 import { formatArea } from '@/lib/formatters';
 import { truncateForMeta } from '@/lib/utils';
@@ -17,8 +17,10 @@ import { COMPANY } from '@/lib/constants';
 import PropertyGrid from '@/components/sections/PropertyGrid';
 import { Link } from '@/i18n/navigation';
 import AnimateOnScroll from '@/components/shared/AnimateOnScroll';
-import StickyNav from '@/components/ui/StickyNav';
 import ExpandableText from '@/components/ui/ExpandableText';
+import ListingGallery from '@/components/sections/ListingGallery';
+import ShareButton from '@/components/ui/ShareButton';
+import { describeAmenities } from '@/lib/amenities';
 
 // Listing pages are rendered on first request and cached for five minutes
 // (the same window as the listings index), so a visit or a crawler hit is
@@ -142,14 +144,43 @@ export default async function ProjectDetailPage({ params }: Props) {
   const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(whatsappMessage)}`;
   const hasFloorPlans = project.floorPlans.length > 0;
 
-  const stickyNavSections = [
-    { id: 'details', label: t('stickyNav.details') },
-    { id: 'gallery', label: t('stickyNav.gallery') },
-    ...(hasFloorPlans ? [{ id: 'floor-plans', label: t('stickyNav.floorPlans') }] : []),
-    { id: 'amenities', label: t('stickyNav.amenities') },
-  ];
+  // The main photo first, then the rest, without repeats.
+  const allImages = Array.from(new Set([project.mainImage, ...project.gallery].filter(Boolean)));
 
-  const allImages = [project.mainImage, ...project.gallery];
+  const pageUrl = `https://www.blackoak-re.com${locale === 'en' ? '' : `/${locale}`}/properties/${project.slug}/`;
+  const tTypes = await getTranslations({ locale, namespace: 'forms.propertyTypes' });
+  const amenities = describeAmenities(
+    project.amenities,
+    await getTranslations({ locale, namespace: 'pages.projectDetail.amenities' })
+  );
+  const community = project.locationCommunity || project.neighbourhood;
+
+  // Short facts shown as pills under the title. Counts are written with the
+  // same number format as the price and the area beside them.
+  const offeringLabel =
+    project.offering === 'sale' ? tCommon('forSale') : project.offering === 'rent' || project.offering === 'yearly' ? tCommon('forRent') : '';
+  const pills = [
+    isStudio(project)
+      ? tCommon('studio')
+      : project.bedrooms > 0
+        ? t('summary.beds', { count: project.bedrooms, n: formatArea(project.bedrooms, locale) })
+        : '',
+    project.bathrooms > 0 ? t('summary.baths', { count: project.bathrooms, n: formatArea(project.bathrooms, locale) }) : '',
+    project.area > 0 ? `${formatArea(project.area, locale)} ${areaUnitLabel(project.areaUnit, tCommon)}` : '',
+    project.propertyType ? propertyTypeLabel(project.propertyType, tTypes) : '',
+  ].filter(Boolean);
+
+  // Longer facts shown as a labelled row. The reference is last and gets more
+  // room because CRM references run to 27 characters.
+  const facts: { label: string; value: string; capitalize?: boolean; wide?: boolean }[] = [];
+  if (project.developer) facts.push({ label: t('summary.developer'), value: project.developer });
+  if (project.furnishingType) facts.push({ label: t('details.furnishing'), value: project.furnishingType, capitalize: true });
+  if (project.parkingSlots && project.parkingSlots > 0) {
+    facts.push({ label: t('details.parking'), value: t('details.parkingSlots', { count: project.parkingSlots }) });
+  }
+  if (project.reference) facts.push({ label: t('details.reference'), value: project.reference, wide: true });
+
+  const hasLowerColumn = amenities.length > 0 || hasFloorPlans;
 
   const availability =
     project.status === 'sold' ? 'https://schema.org/SoldOut' :
@@ -204,7 +235,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         longitude: project.location.lng,
       },
     }),
-    ...(project.amenities.length > 0 && { amenityFeature: project.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a })) }),
+    ...(amenities.length > 0 && { amenityFeature: amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a.label })) }),
     ...(project.agent && {
       broker: {
         '@type': 'RealEstateAgent',
@@ -236,113 +267,118 @@ export default async function ProjectDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      {/* Hero */}
-      <section className="relative h-[520px] md:h-[700px] lg:h-[800px] flex items-end overflow-hidden">
-        <Image
-          src={project.mainImage}
-          alt={projectName}
-          fill
-          className="object-cover"
-          priority
-        />
-        {/* Top gradient for navbar */}
-        <div className="absolute inset-x-0 top-0 h-[188px] bg-gradient-to-b from-black/50 to-transparent" />
-        {/* Bottom gradient */}
-        <div className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black via-black/40 to-transparent" />
+      {/* Black backdrop behind the fixed navbar */}
+      <div className="bg-black h-16 lg:h-20" />
 
-        <div className="relative z-10 container-wide pb-8 md:pb-12 w-full">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            {/* Left side: Name, Location, Specs */}
-            <div className="min-w-0">
-              <h1 className="text-[24px] md:text-[36px] lg:text-[42px] font-light leading-[1.2] text-white">
+      {/* Back link, breadcrumb and share */}
+      <div className="border-b border-gray-200">
+        <div className="container-wide flex items-center justify-between gap-6 h-12 md:h-14">
+          <Link
+            href="/properties"
+            className="inline-flex shrink-0 items-center gap-2 text-sm text-[#5f6368] hover:text-black transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 icon-directional" />
+            {t('topBar.back')}
+          </Link>
+          <nav aria-label={t('topBar.breadcrumb')} className="hidden lg:block min-w-0">
+            <ol className="flex items-center gap-2 text-[13px] text-[#5f6368]">
+              <li className="shrink-0">
+                <Link href="/properties" className="hover:text-black transition-colors">
+                  {t('breadcrumbs.projects')}
+                </Link>
+              </li>
+              {community && (
+                <>
+                  <li aria-hidden="true" className="text-gray-300">/</li>
+                  <li className="shrink-0">{community}</li>
+                </>
+              )}
+              <li aria-hidden="true" className="text-gray-300">/</li>
+              <li aria-current="page" className="max-w-[320px] truncate text-black">
+                {projectName}
+              </li>
+            </ol>
+          </nav>
+          <ShareButton
+            url={pageUrl}
+            title={projectName}
+            label={t('topBar.share')}
+            copiedLabel={t('topBar.linkCopied')}
+            className="inline-flex shrink-0 items-center gap-2 text-sm text-[#5f6368] hover:text-black transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* Photos */}
+      <div className="container-wide pt-4 md:pt-6">
+        <ListingGallery images={allImages} name={projectName} />
+      </div>
+
+      {/* Price, title and facts with the description; the contact card stays beside them on desktop */}
+      <section className="pt-8 md:pt-10 pb-16 md:pb-20">
+        <div className="container-wide">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-14">
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p className="text-[30px] md:text-[36px] font-medium leading-none text-black">
+                  <FormattedPrice price={project.price} size="xl" />
+                </p>
+                {offeringLabel && (
+                  <span className="inline-flex items-center h-7 px-3 bg-black text-white text-[11px] font-medium uppercase tracking-[1.5px]">
+                    {offeringLabel}
+                  </span>
+                )}
+              </div>
+              <h1 className="text-[22px] md:text-[28px] font-light leading-[1.25] text-black mt-4">
                 {projectName}
               </h1>
-              <div className="flex items-center gap-1.5 mt-2 md:mt-3 text-white/90">
-                <MapPin className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" />
-                <span className="text-[13px] md:text-base">{project.location.address}</span>
-              </div>
-      <div className="flex items-center gap-2.5 mt-2 md:mt-3 text-white/90 text-[13px] md:text-base font-medium">
-                <span className="flex items-center gap-1.5">
-                  <Bed className="w-4 h-4 md:w-5 md:h-5" />
-                  {isStudio(project) ? tCommon('studio') : `${project.bedrooms} ${tCommon('bed')}`}
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/60" />
-                <span className="flex items-center gap-1.5">
-                  <Maximize className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-                  {formatArea(project.area, locale)} {areaUnitLabel(project.areaUnit, tCommon)}
-                </span>
-              </div>
-            </div>
-
-            {/* Right side: Price + CTAs */}
-            <div className="md:text-end shrink-0">
-              <p className="text-[11px] md:text-[13px] text-white/70 uppercase tracking-wider">
-                {tCommon('priceStartingFrom')}
+              <p className="flex items-start gap-1.5 mt-3 text-sm md:text-[15px] text-[#5f6368]">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
+                <span>{project.location.address}</span>
               </p>
-              <div className="flex items-center md:justify-end gap-2 mt-1">
-                <span className="text-[22px] md:text-[28px] font-semibold text-white">
-                  <FormattedPrice price={project.price} size="lg" light />
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Sticky Section Nav */}
-      <StickyNav sections={stickyNavSections} />
+              {pills.length > 0 && (
+                <ul className="flex flex-wrap gap-2 mt-5">
+                  {pills.map((pill) => (
+                    <li
+                      key={pill}
+                      className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm text-black"
+                    >
+                      {pill}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-      {/* Details, with the contact card pinned beside the description on desktop */}
-      <section id="details" className="py-16">
-        <div className="container-wide">
-          <AnimateOnScroll>
-            <div className="text-center mb-10">
-              <SectionLabel>{t('details.label')}</SectionLabel>
-              <h2 className="text-[32px] font-light mt-5">
-                {t('details.heading')}
+              {facts.length > 0 && (
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 mt-7 pt-7 border-t border-gray-200">
+                  {facts.map((fact) => (
+                    <div key={fact.label} className={fact.wide ? 'col-span-2' : undefined}>
+                      <dt className="text-[13px] text-[#5f6368]">{fact.label}</dt>
+                      <dd className={`text-sm font-medium text-black mt-1 break-words${fact.capitalize ? ' capitalize' : ''}`}>
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <h2 className="text-2xl md:text-[26px] font-light text-black mt-10 md:mt-12">
+                {t('about.heading')}
               </h2>
-            </div>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-            <div className="lg:col-span-8">
-              <AnimateOnScroll>
+              <div className="mt-5">
                 <ExpandableText
                   text={projectDescription}
                   showMoreLabel={t('details.showMore')}
                   showLessLabel={t('details.showLess')}
                   className="text-[#5f6368] text-base leading-[28px] tracking-[0.16px] whitespace-pre-line"
                 />
-
-                {/* Additional details from CRM */}
-                {(project.reference || project.furnishingType || (project.parkingSlots && project.parkingSlots > 0)) && (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 pt-8 border-t border-gray-200">
-                    {project.reference && (
-                      <div>
-                        <p className="text-sm font-medium text-black">{t('details.reference')}</p>
-                        <p className="text-sm text-[#5f6368] mt-1">{project.reference}</p>
-                      </div>
-                    )}
-                    {project.furnishingType && (
-                      <div>
-                        <p className="text-sm font-medium text-black">{t('details.furnishing')}</p>
-                        <p className="text-sm text-[#5f6368] mt-1">{project.furnishingType}</p>
-                      </div>
-                    )}
-                    {project.parkingSlots !== undefined && project.parkingSlots > 0 && (
-                      <div>
-                        <p className="text-sm font-medium text-black">{t('details.parking')}</p>
-                        <p className="text-sm text-[#5f6368] mt-1">{t('details.parkingSlots', { count: project.parkingSlots })}</p>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </AnimateOnScroll>
+              </div>
             </div>
 
-            {/* Contact card. The top offset clears the navbar and the section nav, both sticky. */}
-            <aside className="lg:col-span-4">
-              <div className="lg:sticky lg:top-[184px] lg:max-h-[calc(100vh-208px)] lg:overflow-y-auto">
+            {/* Contact card. The top offset clears the fixed navbar. */}
+            <aside className={`lg:col-span-4${hasLowerColumn ? ' lg:row-span-2' : ''}`}>
+              <div className="lg:sticky lg:top-[104px] lg:max-h-[calc(100vh-128px)] lg:overflow-y-auto">
                 <ListingContactCard
                   projectSlug={project.slug}
                   projectName={projectName}
@@ -352,149 +388,70 @@ export default async function ProjectDetailPage({ params }: Props) {
                 />
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
 
-      {/* Gallery */}
-      <section id="gallery" className="py-16">
-        <div className="container-wide">
-          <AnimateOnScroll>
-            <div className="text-center mb-10">
-              <SectionLabel>{t('gallery.label')}</SectionLabel>
-              <h2 className="text-[32px] font-light mt-5">
-                {t('gallery.heading')}
-              </h2>
-            </div>
-          </AnimateOnScroll>
-          {/* Hero on top + 2×2 (or 1×N) thumbnail grid below — adapts to any gallery size with no empty cells. */}
-          <div className="space-y-2">
-            {/* Hero (mainImage, full width) */}
-            <div className="relative aspect-[16/9] bg-gray-200 overflow-hidden group">
-              <Image
-                src={project.mainImage}
-                alt={t('gallery.mainAlt', { name: projectName })}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 1024px) 100vw, 80vw"
-                priority
-              />
-            </div>
-            {/* Thumbnail grid: exactly fills 2 cols at any responsive width, dropping to 1 odd thumb on mobile only. */}
-            {project.gallery.length > 0 && (() => {
-              // Cap at 4 thumbs, and round down to even so the grid never leaves a hole.
-              const cap = Math.min(project.gallery.length, 4);
-              const thumbCount = cap - (cap % 2);
-              const thumbs = thumbCount > 0
-                ? project.gallery.slice(0, thumbCount)
-                : project.gallery.slice(0, 1); // <2 thumbs available — show what we have
-              return (
-                <div className="grid grid-cols-2 gap-2">
-                  {thumbs.map((img, i) => (
-                    <div
-                      key={i}
-                      className="relative aspect-[4/3] bg-gray-200 overflow-hidden group"
-                    >
-                      <Image
-                        src={img}
-                        alt={t('gallery.galleryAlt', { name: projectName, index: i + 1 })}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 1024px) 50vw, 40vw"
-                      />
+            {hasLowerColumn && (
+              <div className="lg:col-span-8 space-y-12 md:space-y-14">
+                {amenities.length > 0 && (
+                  <div id="amenities">
+                    <h2 className="text-2xl md:text-[26px] font-light text-black">{t('amenities.label')}</h2>
+                    <ul className="grid grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-3 mt-6">
+                      {amenities.map(({ key, label, Icon }) => (
+                        <li key={key} className="flex items-center gap-3 sm:gap-4 border border-gray-200 px-3 sm:px-4 py-3">
+                          <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 shrink-0 bg-[#f0f3f8]">
+                            <Icon className="w-[18px] h-[18px] text-black" strokeWidth={1.5} aria-hidden="true" />
+                          </span>
+                          <span className="text-sm sm:text-[15px] leading-snug text-black">{label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {hasFloorPlans && (
+                  <div id="floor-plans">
+                    <h2 className="text-2xl md:text-[26px] font-light text-black">{t('floorPlans.label')}</h2>
+                    <div className="flex flex-col md:flex-row items-start gap-8 mt-6">
+                      <dl className="flex-1 space-y-5">
+                        <div>
+                          <dt className="text-base font-medium text-black leading-[26px]">{t('floorPlans.bedroomsAndSuites')}</dt>
+                          <dd className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">
+                            {t('floorPlans.bedroomsBathrooms', { bedrooms: project.bedrooms, bathrooms: project.bathrooms })}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-base font-medium text-black leading-[26px]">{t('floorPlans.totalArea')}</dt>
+                          <dd className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">
+                            {formatArea(project.area, locale)} {areaUnitLabel(project.areaUnit, tCommon)}
+                          </dd>
+                        </div>
+                        {project.developer && (
+                          <div>
+                            <dt className="text-base font-medium text-black leading-[26px]">{t('floorPlans.developer')}</dt>
+                            <dd className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">{project.developer}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      <div className="flex-1 relative aspect-[656/358] w-full bg-gray-100 overflow-hidden">
+                        <Image
+                          src={project.floorPlans[0].image}
+                          alt={project.floorPlans[0].name}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 1024px) 100vw, 33vw"
+                        />
+                      </div>
                     </div>
-                  ))}
-                </div>
-              );
-            })()}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
-
-      {/* Floor Plans — conditional */}
-      {hasFloorPlans && (
-        <section id="floor-plans" className="py-16">
-          <div className="container-wide">
-            <AnimateOnScroll>
-              <div className="text-center mb-10">
-                <SectionLabel>{t('floorPlans.label')}</SectionLabel>
-                <h2 className="text-[32px] font-light mt-5">
-                  {t('floorPlans.heading')}
-                </h2>
-              </div>
-            </AnimateOnScroll>
-            <div className="flex flex-col lg:flex-row items-start gap-12">
-              {/* Room breakdown */}
-              <div className="flex-1 space-y-5">
-                <div>
-                  <p className="text-base font-medium text-black leading-[26px]">
-                    {t('floorPlans.bedroomsAndSuites')}
-                  </p>
-                  <p className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">
-                    {t('floorPlans.bedroomsBathrooms', { bedrooms: project.bedrooms, bathrooms: project.bathrooms })}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-base font-medium text-black leading-[26px]">
-                    {t('floorPlans.totalArea')}
-                  </p>
-                  <p className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">
-                    {formatArea(project.area, locale)} {areaUnitLabel(project.areaUnit, tCommon)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-base font-medium text-black leading-[26px]">
-                    {t('floorPlans.developer')}
-                  </p>
-                  <p className="text-[#5f6368] text-base tracking-[0.16px] leading-[28px]">
-                    {project.developer}
-                  </p>
-                </div>
-              </div>
-              {/* Floor plan image */}
-              <div className="flex-1 relative aspect-[656/358] w-full bg-gray-100 overflow-hidden">
-                <Image
-                  src={project.floorPlans[0].image}
-                  alt={project.floorPlans[0].name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Amenities - Black Background */}
-      {project.amenities.length > 0 && (
-        <section id="amenities" className="py-20 bg-black">
-          <div className="container-wide">
-            <AnimateOnScroll>
-              <div className="text-center mb-14">
-                <SectionLabel light>{t('amenities.label')}</SectionLabel>
-                <h2 className="text-[32px] font-light text-white mt-5">
-                  {t('amenities.heading')}
-                </h2>
-              </div>
-            </AnimateOnScroll>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 lg:gap-x-24 gap-y-3">
-              {project.amenities.map((amenity) => (
-                <div key={amenity} className="flex items-center gap-2">
-                  <Check className="w-5 h-5 text-white/70 shrink-0" />
-                  <span className="text-[#e2e2e2] text-base leading-[28px] tracking-[0.16px]">
-                    {amenity}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Similar properties */}
       {similarProjects.length > 0 && (
-        <section id="similar" className="py-20">
+        <section id="similar" className="py-16 md:py-20 border-t border-gray-200">
           <div className="container-wide">
             <AnimateOnScroll>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
