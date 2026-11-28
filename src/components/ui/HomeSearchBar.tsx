@@ -40,11 +40,11 @@ export default function HomeSearchBar({ neighbourhoods }: HomeSearchBarProps) {
   const handleSelect = (value: string) => {
     setIsOpen(false);
     setQuery('');
-    router.push(`/projects?location=${encodeURIComponent(value)}`);
+    router.push(`/properties?location=${encodeURIComponent(value)}`);
   };
 
   const handleSearch = () => {
-    router.push('/projects');
+    router.push('/properties');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

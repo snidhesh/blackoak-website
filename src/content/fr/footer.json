@@ -5,7 +5,7 @@
     {
       "title": "LA SOCIETE",
       "links": [
-        { "label": "Proprietes", "href": "/projects" },
+        { "label": "Proprietes", "href": "/properties" },
         { "label": "Pourquoi BlackOak", "href": "/about/why-blackoak" },
         { "label": "Notre Equipe", "href": "/about/our-team" },
         { "label": "Carrieres", "href": "/career" },

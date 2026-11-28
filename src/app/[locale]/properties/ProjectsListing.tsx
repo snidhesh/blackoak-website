@@ -9,9 +9,9 @@ import ProjectsClient from './ProjectsClient';
 
 const BASE_URL = 'https://www.blackoak-re.com';
 
-/** Site path of a listings page: /projects/ for page 1, /projects/page/N/ after that. */
+/** Site path of a listings page: /properties/ for page 1, /properties/page/N/ after that. */
 export function projectsPagePath(page: number): string {
-  return page <= 1 ? '/projects/' : `/projects/page/${page}/`;
+  return page <= 1 ? '/properties/' : `/properties/page/${page}/`;
 }
 
 function absoluteUrl(path: string, locale: string): string {
@@ -76,7 +76,7 @@ export async function ProjectsListing({ locale, page }: { locale: Locale; page: 
       itemListElement: projects.slice(firstIndex, firstIndex + PROJECTS_PER_PAGE).map((p, i) => ({
         '@type': 'ListItem',
         position: firstIndex + i + 1,
-        url: absoluteUrl(`/projects/${p.slug}/`, locale),
+        url: absoluteUrl(`/properties/${p.slug}/`, locale),
         name: p.name,
       })),
     },
@@ -108,7 +108,7 @@ export async function ProjectsListing({ locale, page }: { locale: Locale; page: 
 
       <section className="pb-16">
         <div className="container-wide">
-          {/* Keyed by page so moving between /projects/page/N/ pages resets the client state. */}
+          {/* Keyed by page so moving between /properties/page/N/ pages resets the client state. */}
           <ProjectsClient
             key={page}
             projects={projects}

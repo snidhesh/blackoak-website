@@ -50,7 +50,7 @@ export default async function FeaturedProjectsGrid({ locale }: { locale: Locale 
             className={i === 0 ? 'lg:col-span-2' : ''}
           >
             <Link
-              href={`/projects/${project.slug}`}
+              href={`/properties/${project.slug}`}
               className="group relative block overflow-hidden"
             >
               <div className="relative h-[260px] md:h-[332px]">
@@ -105,7 +105,7 @@ export default async function FeaturedProjectsGrid({ locale }: { locale: Locale 
           {featuredProjects.map((project) => (
             <Link
               key={project.slug}
-              href={`/projects/${project.slug}`}
+              href={`/properties/${project.slug}`}
               className="group flex-shrink-0 w-[85vw] snap-start"
             >
               <div className="relative h-[276px] overflow-hidden">

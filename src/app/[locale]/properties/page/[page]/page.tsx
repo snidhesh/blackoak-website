@@ -17,8 +17,8 @@ interface Props {
 function parsePage(params: Props['params']): number {
   if (!/^[1-9]\d{0,3}$/.test(params.page)) notFound();
   const page = Number(params.page);
-  // Page 1 lives at /projects/.
-  if (page === 1) permanentRedirect(params.locale === 'en' ? '/projects/' : `/${params.locale}/projects/`);
+  // Page 1 lives at /properties/.
+  if (page === 1) permanentRedirect(params.locale === 'en' ? '/properties/' : `/${params.locale}/properties/`);
   return page;
 }
 

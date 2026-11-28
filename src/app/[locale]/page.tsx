@@ -124,7 +124,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
     inLanguage: locale,
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://www.blackoak-re.com/projects?q={search_term_string}',
+      target: 'https://www.blackoak-re.com/properties/?q={search_term_string}',
       'query-input': 'required name=search_term_string',
     },
   };

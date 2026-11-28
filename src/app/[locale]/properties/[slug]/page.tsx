@@ -35,7 +35,7 @@ export async function generateStaticParams() {
 
 /** Site path of a listing in a locale (English has no prefix). */
 function listingPath(slug: string, locale: string): string {
-  return locale === 'en' ? `/projects/${slug}/` : `/${locale}/projects/${slug}/`;
+  return locale === 'en' ? `/properties/${slug}/` : `/${locale}/properties/${slug}/`;
 }
 
 /**
@@ -96,16 +96,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'website',
       locale: locale === 'fr' ? 'fr_FR' : locale === 'ar' ? 'ar_AE' : 'en_AE',
-      url: locale === 'en' ? `https://www.blackoak-re.com/projects/${project.slug}/` : `https://www.blackoak-re.com/${locale}/projects/${project.slug}/`,
+      url: locale === 'en' ? `https://www.blackoak-re.com/properties/${project.slug}/` : `https://www.blackoak-re.com/${locale}/properties/${project.slug}/`,
       images: [{ url: project.mainImage, width: 1200, height: 630, alt: name }],
     },
     alternates: {
-      canonical: locale === 'en' ? `https://www.blackoak-re.com/projects/${project.slug}/` : `https://www.blackoak-re.com/${locale}/projects/${project.slug}/`,
+      canonical: locale === 'en' ? `https://www.blackoak-re.com/properties/${project.slug}/` : `https://www.blackoak-re.com/${locale}/properties/${project.slug}/`,
       languages: {
-        'x-default': `https://www.blackoak-re.com/projects/${project.slug}/`,
-        en: `https://www.blackoak-re.com/projects/${project.slug}/`,
-        fr: `https://www.blackoak-re.com/fr/projects/${project.slug}/`,
-        ar: `https://www.blackoak-re.com/ar/projects/${project.slug}/`,
+        'x-default': `https://www.blackoak-re.com/properties/${project.slug}/`,
+        en: `https://www.blackoak-re.com/properties/${project.slug}/`,
+        fr: `https://www.blackoak-re.com/fr/properties/${project.slug}/`,
+        ar: `https://www.blackoak-re.com/ar/properties/${project.slug}/`,
       },
     },
   };
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     '@type': ['RealEstateListing', 'Product'],
     name: projectName,
     description: projectDescription,
-    url: locale === 'en' ? `https://www.blackoak-re.com/projects/${project.slug}/` : `https://www.blackoak-re.com/${locale}/projects/${project.slug}/`,
+    url: locale === 'en' ? `https://www.blackoak-re.com/properties/${project.slug}/` : `https://www.blackoak-re.com/${locale}/properties/${project.slug}/`,
     inLanguage: locale,
     image: allImages,
     datePosted: project.availableFrom || new Date().toISOString().split('T')[0],
@@ -176,7 +176,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       price: String(project.price),
       priceCurrency: 'AED',
       availability,
-      url: locale === 'en' ? `https://www.blackoak-re.com/projects/${project.slug}/` : `https://www.blackoak-re.com/${locale}/projects/${project.slug}/`,
+      url: locale === 'en' ? `https://www.blackoak-re.com/properties/${project.slug}/` : `https://www.blackoak-re.com/${locale}/properties/${project.slug}/`,
       seller: {
         '@type': 'RealEstateAgent',
         name: 'BlackOak Real Estate',
@@ -221,8 +221,8 @@ export default async function ProjectDetailPage({ params }: Props) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t('breadcrumbs.home'), item: locale === 'en' ? 'https://www.blackoak-re.com' : `https://www.blackoak-re.com/${locale}` },
-      { '@type': 'ListItem', position: 2, name: t('breadcrumbs.projects'), item: `https://www.blackoak-re.com${locale === 'en' ? '' : `/${locale}`}/projects/` },
-      { '@type': 'ListItem', position: 3, name: projectName, item: `https://www.blackoak-re.com${locale === 'en' ? '' : `/${locale}`}/projects/${project.slug}/` },
+      { '@type': 'ListItem', position: 2, name: t('breadcrumbs.projects'), item: `https://www.blackoak-re.com${locale === 'en' ? '' : `/${locale}`}/properties/` },
+      { '@type': 'ListItem', position: 3, name: projectName, item: `https://www.blackoak-re.com${locale === 'en' ? '' : `/${locale}`}/properties/${project.slug}/` },
     ],
   };
 
@@ -504,7 +504,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   <p className="text-sm text-[#5f6368] mt-3 max-w-xl">{t('similar.description')}</p>
                 </div>
                 <Link
-                  href="/projects"
+                  href="/properties"
                   className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[2px] text-black border-b border-black/30 hover:border-black pb-1 w-fit transition-colors"
                 >
                   {t('similar.viewAll')}
