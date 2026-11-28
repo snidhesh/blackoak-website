@@ -39,7 +39,7 @@ BlackOak Real Estate is a boutique advisory firm headquartered in Dubai Marina w
 
 ## Listings
 
-- [All Projects](https://www.blackoak-re.com/projects/): Live inventory of luxury developments and resale listings across Dubai. Dynamic content — refreshed regularly from BlackOak's CRM.
+- [All Properties](https://www.blackoak-re.com/properties/): Live inventory of luxury developments and resale listings across Dubai. Dynamic content — refreshed regularly from BlackOak's CRM.
 
 ## Careers
 

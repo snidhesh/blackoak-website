@@ -23,7 +23,7 @@ export default function Footer() {
     {
       title: t('columns.theCompany'),
       links: [
-        { label: t('companyLinks.properties'), href: '/projects' },
+        { label: t('companyLinks.properties'), href: '/properties' },
         { label: t('companyLinks.whyBlackoak'), href: '/about/why-blackoak' },
         { label: t('companyLinks.ourTeam'), href: '/about/our-team' },
         { label: t('companyLinks.careers'), href: '/career' },

@@ -33,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/',
     '/about/why-blackoak/',
     '/about/our-team/',
-    '/projects/',
+    '/properties/',
     '/neighbourhoods/',
     '/insights/investors/',
     '/insights/buyers/',
@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Projects — both locales
   for (const locale of locales) {
     for (const p of projects) {
-      const path = `/projects/${p.slug}/`;
+      const path = `/properties/${p.slug}/`;
       entries.push({
         url: localePath(path, locale),
         changeFrequency: 'weekly',

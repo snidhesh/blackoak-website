@@ -61,6 +61,16 @@ const nextConfig = {
       { source: '/:locale(fr|ar)/insights', destination: '/:locale/insights/intelligence/', permanent: true },
       { source: '/about', destination: '/about/why-blackoak/', permanent: true },
       { source: '/:locale(fr|ar)/about', destination: '/:locale/about/why-blackoak/', permanent: true },
+      // Listings moved from /projects to /properties (November 2026). The index
+      // and its pages are redirected here. Old listing addresses
+      // (/projects/<slug>/) are answered by src/app/[locale]/projects/[slug]/route.ts,
+      // which sends each one straight to the listing's current address.
+      { source: '/projects', destination: '/properties/', permanent: true },
+      { source: '/projects/page/:page(\\d+)', destination: '/properties/page/:page/', permanent: true },
+      { source: '/:locale(fr|ar)/projects', destination: '/:locale/properties/', permanent: true },
+      { source: '/:locale(fr|ar)/projects/page/:page(\\d+)', destination: '/:locale/properties/page/:page/', permanent: true },
+      { source: '/en/projects', destination: '/properties/', permanent: true },
+      { source: '/en/projects/page/:page(\\d+)', destination: '/properties/page/:page/', permanent: true },
       // English is served without a locale prefix. Without these, the locale
       // middleware answers /en/... with a temporary redirect.
       { source: '/en', destination: '/', permanent: true },

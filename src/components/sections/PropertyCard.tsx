@@ -48,7 +48,7 @@ export default function PropertyCard({
 
   return (
     <div className="border border-gray-200 rounded-md p-4">
-      <Link href={`/projects/${slug}`} className="block">
+      <Link href={`/properties/${slug}`} className="block">
         <div className="relative aspect-[440/322] overflow-hidden rounded-md bg-gray-200 group">
           <Image
             src={mainImage}

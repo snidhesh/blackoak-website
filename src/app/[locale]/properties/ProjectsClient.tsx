@@ -12,14 +12,14 @@ interface ProjectsClientProps {
   neighbourhoodSlugs: string[];
   propertyTypes: string[];
   offerings: string[];
-  /** Page of the unfiltered list this URL represents (1 for /projects/). */
+  /** Page of the unfiltered list this URL represents (1 for /properties/). */
   initialPage?: number;
 }
 
 const ITEMS_PER_PAGE = PROJECTS_PER_PAGE;
 
 /** Path of a page of the unfiltered list; the locale prefix is added by Link. */
-const pageHref = (page: number) => (page <= 1 ? '/projects/' : `/projects/page/${page}/`);
+const pageHref = (page: number) => (page <= 1 ? '/properties/' : `/properties/page/${page}/`);
 
 export default function ProjectsClient({
   projects,
@@ -118,7 +118,7 @@ export default function ProjectsClient({
       </div>
 
       {/* With no filter or sort applied, page numbers are real links to
-          /projects/page/N/ (crawlable, shareable, back button works). Once the
+          /properties/page/N/ (crawlable, shareable, back button works). Once the
           visitor filters or sorts, the list no longer matches those URLs, so
           paging stays in the browser. */}
       <Pagination

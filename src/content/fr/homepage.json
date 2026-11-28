@@ -34,7 +34,7 @@
         ],
         "cta": {
           "label": "Voir les biens",
-          "href": "/projects"
+          "href": "/properties"
         }
       },
       {
@@ -93,63 +93,63 @@
         "name": "Manchester City Yas Residences",
         "logo": "/images/partners/ohana.svg",
         "image": "/images/featured-projects/ohana.webp",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Aman Residences",
         "name": "Dubai Water Canal",
         "logo": "/images/partners/aman.svg",
         "image": "/images/featured-projects/aman.jpg",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Ellington",
         "name": "The Meriva",
         "logo": "/images/partners/ellington.svg",
         "image": "/images/featured-projects/ellington.webp",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Ora",
         "name": "Bayn",
         "logo": "/images/partners/ora.svg",
         "image": "/images/featured-projects/ora.jpg",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "H&H",
         "name": "Janu",
         "logo": "/images/partners/hh.svg",
         "image": "/images/featured-projects/hh.jpg",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Aldar",
         "name": "The Wilds Residences",
         "logo": "/images/partners/aldar.svg",
         "image": "/images/featured-projects/aldar.jpg",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Omoria",
         "name": "Omoria Private Residences",
         "logo": "/images/partners/omoria.svg",
         "image": "/images/featured-projects/omoria.webp",
-        "href": "/projects"
+        "href": "/properties"
       },
       {
         "developer": "Meraas",
         "name": "Nad Al Sheba Gardens",
         "logo": "/images/partners/meraas.svg",
         "image": "/images/featured-projects/meraas.webp",
-        "href": "/projects"
+        "href": "/properties"
       }
     ]
   },
   "featuredProjects": {
     "label": "Biens en vedette",
     "heading": "Des annonces exclusives selectionnees pour les acquereurs et investisseurs les plus exigeants",
-    "cta": { "label": "Voir toutes les proprietes", "href": "/projects" }
+    "cta": { "label": "Voir toutes les proprietes", "href": "/properties" }
   },
   "neighbourhoods": {
     "label": "Quartiers",
