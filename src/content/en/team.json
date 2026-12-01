@@ -182,10 +182,10 @@
     "category": "real-estate"
   },
   {
-    "id": "18",
-    "name": "Julian Cleave",
+    "id": "67",
+    "name": "Mai Elshibieny",
     "title": "Associate Director",
-    "image": "/images/team/julian-cleave.jpg",
+    "image": "/images/team/mai-elshibieny.jpg",
     "category": "real-estate"
   },
   {
@@ -200,6 +200,13 @@
     "name": "Gulbahor Akhedova",
     "title": "Associate Director",
     "image": "/images/team/gulbahor-akhedova.jpg",
+    "category": "real-estate"
+  },
+  {
+    "id": "18",
+    "name": "Julian Cleave",
+    "title": "Associate Director",
+    "image": "/images/team/julian-cleave.jpg",
     "category": "real-estate"
   },
   {
